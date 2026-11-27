@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Academia Garcia | WhatsApp CRM Teste",
+  "version": "0.2.1",
+  "description": "Barra lateral DG e Kanban de teste com retorno à aba WhatsApp Web existente.",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "sidebar.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Abrir CRM DG"
+  }
+}
