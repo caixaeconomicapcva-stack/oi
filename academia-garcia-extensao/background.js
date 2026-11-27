@@ -12,8 +12,10 @@ chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
       return {ok:true};
     }
     if(msg?.type==='OPEN_CHAT'||msg?.type==='DG_OPEN_EXISTING_WHATSAPP'){
-      const phone=String(msg.phone||'').replace(/\D/g,'');
-      if(!/^\d{10,15}$/.test(phone))return {ok:false,error:'Telefone inválido'};
+      let phone=String(msg.phone||'').replace(/\D/g,'');
+      // Números brasileiros com DDD digitados sem DDI: acrescentar 55.
+      if (/^0?(?:[1-9][0-9])(?:[2-9][0-9]{7,8})$/.test(phone) && (phone.length===10||phone.length===11)) phone='55'+phone;
+      if(!/^\d{12,15}$/.test(phone))return {ok:false,error:'Telefone inválido. Use DDI + DDD + número.'};
       const tab=await waTab();
       if(!tab)return {ok:false,error:'Abra o WhatsApp Web antes de usar o botão'};
       await chrome.tabs.update(tab.id,{url:WA+'send?phone='+encodeURIComponent(phone),active:true});
